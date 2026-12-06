@@ -18,5 +18,6 @@ class MousePanning{
         void stopDrag();
         int getOffX();
         int getOffY();
+        void setOffset(int x, int y);
 };
 #endif

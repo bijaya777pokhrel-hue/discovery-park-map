@@ -37,3 +37,8 @@ int MousePanning::getOffX() {
 int MousePanning::getOffY() {
     return offY;
 }
+void MousePanning::setOffset(int x, int y)
+{
+    offX = x;
+    offY = y;
+}
