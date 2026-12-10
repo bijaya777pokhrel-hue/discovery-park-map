@@ -1,14 +1,15 @@
 // Connects the FloorToggle, MousePanning and ViewPhoto classes to a window.
 //
 // To build:
-//   g++ photo_test.cpp floortoggle.cpp mousepanning.cpp viewphoto.cpp -o photo_test \
-//       -I ~/SFML-2.6.1/include -L ~/SFML-2.6.1/lib -lsfml-graphics -lsfml-window -lsfml-system
+//   make MapView   (needs SFML 2.6)
 //
 // Controls:
 //   Left-drag to pan the map
 //   Click a dot to show the spot's photo
 //   Click again or press esc to close the photo
 //   Press f to switch floors
+//   Press r to show the latest route from ShortestPath as a red line
+//     (route.txt + room positions in room_positions.txt; Bijaya Pokhrel)
 
 #include <SFML/Graphics.hpp>
 #include <algorithm>
@@ -22,6 +23,60 @@
 #include "mousepanning.h"
 #include "viewphoto.h"
 #include "zoommap.h"
+#include <map>
+
+// ---- Red route line (Production Plan: "Draw path line on map") ----
+struct RoutePoint
+{
+    int floor;
+    float x;
+    float y;
+    std::string room;
+};
+
+// Reads route.txt (room names from ShortestPath) and looks up each room's
+// spot in room_positions.txt. Rooms with no position are skipped.
+std::vector<RoutePoint> loadRoute()
+{
+    std::map<std::string, RoutePoint> spots;
+    std::ifstream posFile("room_positions.txt");
+    std::string line;
+    while (std::getline(posFile, line))
+    {
+        if (line.empty() || line[0] == '#')
+            continue;
+        std::istringstream fields(line);
+        RoutePoint p;
+        if (fields >> p.floor >> p.x >> p.y >> p.room)
+            spots[p.room] = p;
+    }
+    std::vector<RoutePoint> route;
+    std::ifstream routeFile("route.txt");
+    std::string room;
+    while (routeFile >> room)
+    {
+        if (spots.count(room))
+            route.push_back(spots[room]);
+        else
+            std::cerr << "No map position for " << room << " (add it to room_positions.txt)\n";
+    }
+    return route;
+}
+
+// Draws a thick line from a to b (SFML lines are 1px, so use a rotated rectangle).
+void drawSegment(sf::RenderWindow& window, sf::Vector2f a, sf::Vector2f b, float width, sf::Color color)
+{
+    sf::Vector2f d = b - a;
+    float length = std::sqrt(d.x * d.x + d.y * d.y);
+    if (length < 0.5f)
+        return;
+    sf::RectangleShape bar(sf::Vector2f(length, width));
+    bar.setOrigin(0.f, width / 2.f);
+    bar.setPosition(a);
+    bar.setRotation(std::atan2(d.y, d.x) * 180.f / 3.14159265f);
+    bar.setFillColor(color);
+    window.draw(bar);
+}
 struct PhotoPoint
 {
     int floor;
@@ -58,6 +113,9 @@ int main()
     MousePanning pan;
     ViewPhoto viewer;
     ZoomMap zoom;
+    std::vector<RoutePoint> route = loadRoute();
+    if (!route.empty())
+        std::cout << "Showing route from " << route.front().room << " to " << route.back().room << "\n";
     int currentIndex = -1;
     sf::Texture photoTex;
 
@@ -88,6 +146,18 @@ int main()
             {
                 if (e.key.code == sf::Keyboard::F && !viewer.isPhotoOpen())
                     floors.moveFloor();
+                // R reloads the latest route saved by ShortestPath and jumps to its floor
+                if (e.key.code == sf::Keyboard::R && !viewer.isPhotoOpen())
+                {
+                    route = loadRoute();
+                    if (route.empty())
+                        std::cout << "No route yet: run ./ShortestPath first\n";
+                    else
+                    {
+                        floors.setFloor(route.front().floor);
+                        std::cout << "Showing route from " << route.front().room << " to " << route.back().room << "\n";
+                    }
+                }
                 // Left/Right arrows step through the photos while one is open
                 if (viewer.isPhotoOpen() &&
                     (e.key.code == sf::Keyboard::Right || e.key.code == sf::Keyboard::Left))
@@ -175,6 +245,39 @@ int main()
         mapSprite.setScale(zoom.getZoom(), zoom.getZoom());
         mapSprite.setPosition((float)pan.getOffX(), (float)pan.getOffY());
         window.draw(mapSprite);
+        // Red route line, with a green start dot and a red end dot
+        if (route.size() >= 1)
+        {
+            float z = zoom.getZoom();
+            auto screen = [&](const RoutePoint& p)
+            {
+                return sf::Vector2f(p.x * z + pan.getOffX(), p.y * z + pan.getOffY());
+            };
+            float width = std::max(4.f, 14.f * z);
+            for (size_t i = 0; i + 1 < route.size(); i++)
+            {
+                if (route[i].floor != floors.getFloor() || route[i + 1].floor != floors.getFloor())
+                    continue;
+                drawSegment(window, screen(route[i]), screen(route[i + 1]), width, sf::Color(220, 30, 30));
+            }
+            for (size_t i = 0; i < route.size(); i++)
+            {
+                if (route[i].floor != floors.getFloor())
+                    continue;
+                bool isEnd = (i == 0 || i + 1 == route.size());
+                float r = isEnd ? width * 1.4f : width * 0.75f;
+                sf::CircleShape stop(r);
+                stop.setOrigin(r, r);
+                stop.setPosition(screen(route[i]));
+                stop.setFillColor(i == 0 ? sf::Color(30, 150, 70) : sf::Color(220, 30, 30));
+                if (isEnd)
+                {
+                    stop.setOutlineColor(sf::Color::White);
+                    stop.setOutlineThickness(3.f);
+                }
+                window.draw(stop);
+            }
+        }
         // Photo dots for the current floor only
         for (const PhotoPoint& p : points)
         {

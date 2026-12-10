@@ -1,0 +1,11 @@
+# Room positions on the floor map images, used to draw the red route line.
+# floor x y room   (x, y in pixels on images/floor1.png or floor2.png)
+# Right-click the map in MapView to print a position, then add a line here.
+1 1453 2913 A100
+1 1535 2890 A101
+1 1562 2840 A101A
+1 1585 2840 A101B
+1 1612 2840 A101C
+1 1650 2840 A101D
+1 1658 2888 A101E
+1 1588 2880 A101H
