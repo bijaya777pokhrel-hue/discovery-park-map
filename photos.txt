@@ -1,0 +1,150 @@
+# Discovery Park photo points, numbered in walking order
+
+
+# Floor 1
+# 1
+1 180 1494 photos/floor1/K/CK104_K-wing-hallway.jpg
+# 2
+1 108 1701 photos/floor1/K/CK100_K-wing-west-end.jpg
+# 3
+1 405 1701 photos/floor1/K/CK100_K-wing-entrance.jpg
+# 4
+1 427 1908 photos/floor1/E/STR-1.12_bottom.jpg
+# 5
+1 774 1777 photos/floor1/E/CE112_E-wing-north.jpg
+# 6
+1 774 1984 photos/floor1/E/CE100C_E-wing.jpg
+# 7
+1 450 2070 photos/floor1/E/CE100A_E-wing-west.jpg
+# 9
+1 774 2565 photos/floor1/E/CE100G_E-wing-south.jpg
+# 10
+1 1089 2160 photos/floor1/E/CE100L_E-wing-east.jpg
+# 11
+1 1116 1908 photos/floor1/E/STR-1.15_bottom.jpg
+# 12
+1 1116 1737 photos/floor1/E/CE125_E-wing-entrance.jpg
+# 13
+1 792 1701 photos/floor1/C/CC130_elevator-1.6.jpg
+# 14
+1 1089 1647 photos/floor1/G/G-wing-entrance.jpg
+# 16
+1 1242 1647 photos/floor1/G/STR-1.10_bottom.jpg
+# 17
+1 1341 1701 photos/floor1/C/CC130_H-wing-junction_west.jpg
+# 18
+1 1413 1683 photos/floor1/C/CC130_H-wing-junction.jpg
+# 19
+1 1426 1584 photos/floor1/H/CH100_H-wing-hallway.jpg
+# 20
+1 1386 1881 photos/floor1/C/STR-1.16_bottom.jpg
+# 21
+1 1710 1620 photos/floor1/D/ELEV-1.5_D-wing.jpg
+# 26
+1 1872 1701 photos/floor1/C/CC130_east-end.jpg
+# 27
+1 1935 1773 photos/floor1/B/STR-1.8_bottom.jpg
+# 28
+1 1710 1935 photos/floor1/B/CB160_B-wing.jpg
+# 29
+1 1440 2070 photos/floor1/B/CB159_B-wing-west.jpg
+# 30
+1 1872 2070 photos/floor1/B/C125_B-wing-hallway.jpg
+# 31
+1 1399 2340 photos/floor1/B/STR-1.17_bottom.jpg
+# 32
+1 1530 2421 photos/floor1/A/ELEV-1.1_A-wing-junction.jpg
+# 33
+1 1674 2408 photos/floor1/C/STR-1.1_bottom.jpg
+# 34
+1 1521 2700 photos/floor1/A/C100_A-wing-hallway.jpg
+# 35
+1 1872 2475 photos/floor1/F/CF100A_F-wing-entrance.jpg
+# 36
+1 2151 2880 photos/floor1/F/CF100G_F-wing-middle.jpg
+# 37
+1 1870 3325 photos/floor1/F/F-wing-SW-corner.jpg
+# 38
+1 2340 3321 photos/floor1/F/CF100S_F-wing-south.jpg
+# 39
+1 2506 3316 photos/floor1/F/F-wing-SE-corner.jpg
+# 40
+1 2506 2536 photos/floor1/F/F-wing-NE-corner.jpg
+# 41
+1 2106 2376 photos/floor1/M/M-wing-entrance.jpg
+# 42
+1 2592 2421 photos/floor1/C/C110_elevator-1.3.jpg
+
+# Floor 2
+# 43
+2 3294 1494 photos/floor2/C/CC210_elevator-2.3.jpg
+# 44
+2 2808 1512 photos/floor2/C/CC210_elevator-2.2.jpg
+# 45
+2 3195 1584 photos/floor2/F/F-wing-NE-corner.jpg
+# 46
+2 3195 2592 photos/floor2/F/F-wing-SE-corner.jpg
+# 47
+2 2817 2070 photos/floor2/F/CF200J_F-wing-middle.jpg
+# 48
+2 2808 2556 photos/floor2/F/CF200T_F-wing-south.jpg
+# 49
+2 2421 2592 photos/floor2/F/F-wing-SW-corner.jpg
+# 50
+2 2430 1980 photos/floor2/F/CF200A_F-wing-west.jpg
+# 51
+2 2448 1512 photos/floor2/C/CC210_junction.jpg
+# 52
+2 2376 1512 photos/floor2/C/CC210_junction_west.jpg
+# 53
+2 2196 1454 photos/floor2/B/STR-2.1_top.jpg
+# 54
+2 2088 1458 photos/floor2/B/ELEV-2.1_B-wing-south.jpg
+# 55
+2 1863 1368 photos/floor2/B/STR-2.17_top.jpg
+# 56
+2 1917 1080 photos/floor2/B/CB292_B-wing-west.jpg
+# 57
+2 2142 1179 photos/floor2/B/CB294_B-wing.jpg
+# 58
+2 2412 1170 photos/floor2/B/C220_B-wing-hallway.jpg
+# 59
+2 2511 702 photos/floor2/B/STR-2.8_top.jpg
+# 60
+2 2133 891 photos/floor2/B/CB291_B-wing.jpg
+# 61
+2 2430 594 photos/floor2/C/CB230_B-wing-top.jpg
+# 62
+2 2349 594 photos/floor2/C/CB230_B-wing-top_west.jpg
+# 63
+2 2484 333 photos/floor2/D/STR-2.9_top.jpg
+# 64
+2 2187 288 photos/floor2/D/CD202_D-wing-hallway.jpg
+# 65
+2 2016 540 photos/floor2/D/CD200_D-wing-entrance.jpg
+# 66
+2 1845 819 photos/floor2/C/STR-2.16_top.jpg
+# 67
+2 1710 594 photos/floor2/C/CE200_east.jpg
+# 67a
+2 1773 621 photos/floor2/C/CE200_stairwell-top.jpg
+# 68
+2 1170 594 photos/floor2/C/CE200_west.jpg
+# 69
+2 1526 855 photos/floor2/E/STR-2.15_top.jpg
+# 70
+2 1490 1116 photos/floor2/E/CE281_E-wing-east.jpg
+# 72
+2 1098 1647 photos/floor2/E/CE200L_E-wing-south.jpg
+# 73
+2 918 1422 photos/floor2/E/CE200J_E-wing.jpg
+# 76
+2 720 1170 photos/floor2/E/CE200A_E-wing-west.jpg
+# 77
+2 693 837 photos/floor2/E/STR-2.12_top.jpg
+# 78
+2 540 603 photos/floor2/K/CK200_K-wing-entrance.jpg
+# 79
+2 342 738 photos/floor2/K/CK201_K-wing-south.jpg
+# 80
+2 387 414 photos/floor2/K/CK204_K-wing-north.jpg
